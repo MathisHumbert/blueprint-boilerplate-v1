@@ -1,0 +1,58 @@
+---
+interface Props {
+  /** Absolute URL or a path under public/. */
+  src: string;
+  poster?: string;
+  width?: number;
+  height?: number;
+  /** Used only when width/height are missing. */
+  aspectRatio?: number;
+  label?: string;
+  autoplay?: boolean;
+  loop?: boolean;
+  controls?: boolean;
+  class?: string;
+}
+
+const {
+  src,
+  poster,
+  width,
+  height,
+  aspectRatio = 16 / 9,
+  label,
+  autoplay,
+  loop,
+  controls,
+  class: className,
+} = Astro.props;
+
+const hasIntrinsicSize = Boolean(width && height);
+---
+
+<c-video
+  class="block"
+  data-autoplay={autoplay ? "" : undefined}
+  data-scroll
+  data-scroll-repeat
+  data-scroll-call="video:inview"
+  data-scroll-offset="-20%"
+>
+  <video
+    class={className}
+    style={hasIntrinsicSize ? undefined : `aspect-ratio: ${aspectRatio}`}
+    data-src={src}
+    poster={poster}
+    width={width}
+    height={height}
+    preload="none"
+    playsinline
+    muted={Boolean(autoplay)}
+    loop={Boolean(loop)}
+    controls={Boolean(controls)}
+    aria-label={label}></video>
+</c-video>
+
+<script>
+  import("./video");
+</script>

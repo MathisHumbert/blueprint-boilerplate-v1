@@ -1,0 +1,74 @@
+---
+const list = [
+  {
+    title: "Content",
+    subtitle: "CMS already connected.",
+    description:
+      "A Sanity page builder, typed and wired. Clients edit, you don’t.",
+  },
+  {
+    title: "Types",
+    subtitle: "TypeScript ready.",
+    description: "Typed from end to end. Typos fail at build, not live.",
+  },
+  {
+    title: "Search",
+    subtitle: "SEO optimised",
+    description: "Meta, Open Graph, sitemap and llms.txt out of the box.",
+  },
+  {
+    title: "Style",
+    subtitle: "CSS and Tailwind first",
+    description:
+      "Fluid sizes, Tailwind tokens. JavaScript only when CSS can’t.",
+  },
+  {
+    title: "Speed",
+    subtitle: "Blazing fast",
+    description: "Static by default, lazy media, a light bundle.",
+  },
+  {
+    title: "A11y",
+    subtitle: "Accessibility respected",
+    description: "Real scrollbar, keyboard friendly, reduced motion respected.",
+  },
+];
+---
+
+<c-version
+  data-nav-theme="light"
+  class="z-above px-grid relative block min-h-svh bg-white pt-164 text-black"
+>
+  <header class="relative">
+    <h2 class="absolute top-0 left-0 text-[2rem]">[ Version 1.0 ]</h2>
+    <p class="indent-col-gap-4 text-[8.2rem] leading-[-4%] leading-[92%]">
+      Six things you won't have to set up again, this is the cleaned-up version
+      of what I use on client sites.
+    </p>
+  </header>
+
+  <ul class="flex flex-col gap-64 pt-164">
+    {
+      list.map((item, index) => (
+        <li class="grid-layout leading-[1.8rem relative h-132 border-t px-10 pt-10 text-[1.5rem]">
+          <hr class="absolute top-0 left-0 h-42 border-l" />
+          <h3 class="col-span-4 text-[8.2rem] leading-[-4%] leading-[92%]">
+            {item.title}
+          </h3>
+          <h4 class="col-span-4">{item.subtitle}</h4>
+          <div class="col-span-3">
+            <p class="w-col-2">{item.description}</p>
+          </div>
+          <div class="col-span-1 ml-auto">
+            <span>0{index + 1}</span>
+          </div>
+          <hr class="absolute top-0 right-0 h-42 border-r" />
+        </li>
+      ))
+    }
+  </ul>
+</c-version>
+
+<script>
+  import("./version");
+</script>

@@ -1,0 +1,112 @@
+---
+import { SITE } from "../lib/site";
+import { SITE_LANG } from "../lib/seo/constants";
+import { buildGraph } from "../lib/seo/json-ld";
+import { buildMeta, type OgType, type SeoFields } from "../lib/seo/meta";
+
+import Nav from "../components/nav/nav.astro";
+import Preloader from "../components/preloader/preloader.astro";
+import Footer from "../components/footer.astro";
+import Grid from "../components/grid/grid.astro";
+import JsonLd from "../components/json-ld.astro";
+import Seo from "../components/seo.astro";
+
+import "../styles/index.css";
+
+interface Props {
+  seo?: SeoFields;
+  theme?: "light" | "dark";
+  showFooter?: boolean;
+  ogType?: OgType;
+  updatedAt?: string;
+}
+
+const {
+  seo,
+  theme,
+  showFooter = true,
+  ogType = "website",
+  updatedAt,
+} = Astro.props;
+
+const canonical = Astro.site ? new URL("/", Astro.site).href : "/";
+
+const meta = buildMeta({
+  seo,
+  site: SITE,
+  canonical,
+  ogType,
+  theme,
+});
+
+const footer = SITE.footer;
+
+const hasNav = SITE.nav.length > 0;
+
+const hasFooter =
+  showFooter &&
+  Boolean(
+    footer.heading ||
+    footer.copyright ||
+    footer.links.length ||
+    footer.socials.length,
+  );
+
+const graph = buildGraph({
+  site: SITE,
+  meta,
+  origin: Astro.site ? new URL(Astro.site).origin : "",
+  updatedAt,
+});
+
+const isDev = import.meta.env.DEV;
+---
+
+<!doctype html>
+<html lang={SITE_LANG}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <Seo meta={meta} />
+    <JsonLd graph={graph} />
+  </head>
+
+  <body>
+    <script src="../scripts/index.ts"></script>
+
+    {!isDev && <Preloader />}
+
+    <div class="site">
+      <Nav links={SITE.nav} />
+
+      {
+        isDev ? (
+          <main class="content">
+            <div class="page">
+              <slot />
+              {hasFooter && <Footer footer={footer} />}
+            </div>
+          </main>
+        ) : (
+          <div id="scroll-wrapper">
+            <div id="scroll-content">
+              <main class="content">
+                <div class="page">
+                  <slot />
+                  {hasFooter && <Footer footer={footer} />}
+                </div>
+              </main>
+            </div>
+          </div>
+        )
+      }
+    </div>
+
+    {isDev && <Grid />}
+  </body>
+</html>

@@ -1,0 +1,50 @@
+---
+import Logo from "../../icons/logo.svg";
+---
+
+<!-- data-theme follows the section under the nav (see nav.ts): "dark" for a
+     dark background, white text; "light" for a light one, black text. -->
+<c-nav
+  data-theme="dark"
+  class="z-navigation fixed top-0 right-0 left-0 block text-white transition-colors duration-300 data-[theme=light]:text-black"
+>
+  <nav
+    aria-label="Main"
+    class="p-grid grid-layout text-[1.5rem] leading-[1.8rem]"
+  >
+    <div class="col-span-4">
+      <a href="/" data-nav="logo" class="invisible">
+        <Logo class="h-42 w-52" data-logo-target />
+      </a>
+    </div>
+
+    <div class="reveal-fade col-span-4">
+      <p class="w-col-2">
+        A creative starter for studios and freelancers who ship creative
+        websites.
+      </p>
+    </div>
+    <ul class="text-body-sm reveal-fade col-span-3 flex gap-[0.25em]">
+      <li>
+        <a href="/">Next,</a>
+      </li>
+      <li>
+        <a href="/">Astro,</a>
+      </li>
+      <li>
+        <a href="/">About</a>
+      </li>
+    </ul>
+
+    <div class="reveal-fade col-span-1 ml-auto">
+      <a href="/">
+        <span>GitHub</span>
+        <span>↗</span>
+      </a>
+    </div>
+  </nav>
+</c-nav>
+
+<script>
+  import("./nav");
+</script>

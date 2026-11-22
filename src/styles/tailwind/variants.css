@@ -1,0 +1,56 @@
+/* user asked for less motion */
+@custom-variant reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @slot;
+  }
+}
+
+/* user is fine with motion — write animations here to keep the default static */
+@custom-variant not-reduced-motion {
+  @media (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+
+/* JS has booted (inline script in the head) */
+@custom-variant js {
+  html.js & {
+    @slot;
+  }
+}
+
+/* no JS: fallbacks for anything the scripts would otherwise reveal */
+@custom-variant no-js {
+  html:not(.js) & {
+    @slot;
+  }
+}
+
+/* page revealed: set once the Preloader is done */
+@custom-variant ready {
+  html.is-ready & {
+    @slot;
+  }
+}
+
+/* before the reveal — guarded by .js so it never sticks without JS */
+@custom-variant not-ready {
+  html.js:not(.is-ready) & {
+    @slot;
+  }
+}
+
+/* the one to reveal with */
+@custom-variant revealed {
+  html.is-ready & {
+    @slot;
+  }
+}
+
+/* in viewport: .is-inview from Locomotive, on the element or a [data-animation] parent */
+@custom-variant inview {
+  &:where(.is-inview),
+  :where([data-animation].is-inview) & {
+    @slot;
+  }
+}

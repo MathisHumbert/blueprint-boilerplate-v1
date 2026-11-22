@@ -1,0 +1,48 @@
+---
+interface Props {
+  label: string;
+  class?: string;
+}
+
+const { label, class: className } = Astro.props;
+---
+
+<span
+  class:list={[
+    "relative inline-flex items-center justify-center px-[1.75rem] py-[1.25rem]",
+    className,
+  ]}
+>
+  <span
+    class="text-center text-[4rem] leading-none tracking-[-0.15rem] whitespace-nowrap text-white [text-box:trim-both_cap_alphabetic]"
+  >
+    {label}
+  </span>
+
+  <span aria-hidden="true" class="absolute top-0 left-0 size-[2rem]">
+    <span class="absolute inset-[-5.45%_0_0_0]">
+      <img
+        src="/images/version-badge/corner-tl.svg"
+        alt=""
+        width="20"
+        height="21.0898"
+        class="block size-full max-w-none"
+      />
+    </span>
+  </span>
+
+  <span
+    aria-hidden="true"
+    class="absolute right-0 bottom-0 size-[2rem] rotate-180"
+  >
+    <span class="absolute inset-[-5.45%_0_0_0]">
+      <img
+        src="/images/version-badge/corner-br.svg"
+        alt=""
+        width="20"
+        height="21.0898"
+        class="block size-full max-w-none"
+      />
+    </span>
+  </span>
+</span>

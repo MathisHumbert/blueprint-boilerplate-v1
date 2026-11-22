@@ -1,0 +1,83 @@
+---
+import Tower from "../tower/tower.astro";
+import Logo from "../../icons/logo.svg";
+import VersionBadge from "../version-badge.astro";
+---
+
+<!-- --progress is written by Locomotive as the page scrolls: 0 → 1 over the
+     hero's height ("fold,end": from the top of the page to the hero's end).
+     --depth is the same value, held at 0 under reduced motion: the layers
+     below move by it at different rates — the further back, the less — and
+     the next section slides over all of it. The logo reads --progress, since
+     it has to reach the nav whatever the motion setting, and runs
+     --logo-speed times faster than the scroll. --logo-scale is fitted to the
+     viewport by hero.ts. The title and the blueprint grid move with the bottom row, and
+     runs 20svh past the hero's bottom so its end never shows. -->
+<c-hero
+  data-nav-theme="dark"
+  data-scroll
+  data-scroll-css-progress
+  data-scroll-event-progress="hero:progress"
+  data-scroll-position="fold,end"
+  class="bg-blue reduced-motion:[--depth:0] relative block h-[120svh] w-full text-white [--depth:var(--progress)]"
+  style="--logo-scale: 16.2; --logo-speed: 1.1; --progress: 0"
+>
+  <div class="absolute top-0 left-0 h-[220svh] w-full">
+    <div class="p-grid sticky top-0 flex h-svh items-end justify-between">
+      <div
+        aria-hidden="true"
+        class="bg-blueprint reveal-fade pointer-events-none absolute inset-x-0 top-0 bottom-0"
+      >
+      </div>
+
+      <Logo
+        data-hero="logo"
+        data-logo-target
+        class="left-grid top-grid absolute h-42 w-52 origin-top-left"
+        style="transform: scale(max(1, calc(var(--logo-scale) * (1 - var(--progress) * var(--logo-speed)))))"
+      />
+
+      <div data-canvas class="reveal-fade pointer-events-none absolute inset-0">
+        <Tower
+          class="absolute inset-x-0 top-[5%] h-[170%] origin-top translate-y-[calc(var(--depth)*-12svh)] scale-[calc(1-var(--depth)*0.15)]"
+        />
+      </div>
+
+      <h1
+        data-hero="title"
+        class="left-grid reveal-fade absolute top-[calc(var(--grid-margin)+4.2rem*var(--logo-scale)+2rem)] translate-y-[calc(var(--depth)*-20svh)] text-[2rem]"
+      >
+        Blueprint Boilerplate
+      </h1>
+
+      <div
+        data-hero="bottom"
+        class="reveal-fade flex translate-y-[calc(var(--depth)*-20svh)] flex-col gap-10 text-[1.5rem] leading-[1.8rem]"
+      >
+        <a
+          href="/"
+          class="w-col-2 flex h-30 items-center justify-between border p-10"
+        >
+          <span>Next Boilerplate</span>
+          <span>→</span>
+        </a>
+        <a
+          href="/"
+          class="w-col-2 flex h-30 items-center justify-between border p-10"
+        >
+          <span>Astro Boilerplate</span>
+          <span>→</span>
+        </a>
+      </div>
+
+      <VersionBadge
+        label="Version 1.0"
+        class="reveal-fade translate-y-[calc(var(--depth)*-20svh)]"
+      />
+    </div>
+  </div>
+</c-hero>
+
+<script>
+  import("./hero");
+</script>

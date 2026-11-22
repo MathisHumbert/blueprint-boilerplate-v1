@@ -1,0 +1,85 @@
+---
+// The logo, split into the four shapes whose union is src/icons/logo.svg:
+// two bars, then two rings, drawn with DrawSVGPlugin (see preloader.ts).
+// Same viewBox, so once the build is done this copy can land exactly on a
+// `[data-logo-target]` and hand over to it.
+
+// Bars as strokes on their centre line, drawn from the bottom: a butt-capped
+// line that wide is exactly the bar's rectangle, and DrawSVG can draw it.
+const BARS = [0, 369.671];
+const BAR = { width: 103.241, height: 671.542 };
+const RINGS = [236.165, 605.835];
+
+const CY = 439.085;
+const OUTER = { rx: 236.165, ry: 238.915 };
+const INNER = { rx: 127.76, ry: 133.017 };
+// The stroke DrawSVG draws to reveal each ring through its mask: on the
+// ring's mid-line, wide enough to cover its whole thickness. The ring itself
+// stays the exact filled shape, so the end state matches logo.svg.
+const MID = { rx: (OUTER.rx + INNER.rx) / 2, ry: (OUTER.ry + INNER.ry) / 2 };
+
+const ellipse = (cx: number, { rx, ry }: { rx: number; ry: number }) =>
+  `M${cx - rx} ${CY}a${rx} ${ry} 0 1 0 ${rx * 2} 0a${rx} ${ry} 0 1 0 ${-rx * 2} 0Z`;
+---
+
+<c-preloader
+  class="js:flex z-preloader bg-blue fixed inset-0 hidden items-center justify-center text-white"
+>
+  <svg
+    data-preloader="logo"
+    viewBox="0 0 842 678"
+    fill="currentColor"
+    aria-hidden="true"
+    class="relative aspect-[52/42] w-[min(40vw,42rem)] overflow-visible"
+  >
+    <defs>
+      {
+        RINGS.map((cx, i) => (
+          <mask id={`preloader-ring-${i}`}>
+            {/* Hidden until the script sets up its draw. */}
+            <ellipse
+              data-preloader="ring"
+              cx={cx}
+              cy={CY}
+              rx={MID.rx}
+              ry={MID.ry}
+              fill="none"
+              stroke="white"
+              stroke-width="140"
+              visibility="hidden"
+            />
+          </mask>
+        ))
+      }
+    </defs>
+
+    {
+      BARS.map((x) => (
+        <line
+          data-preloader="bar"
+          x1={x + BAR.width / 2}
+          y1={BAR.height}
+          x2={x + BAR.width / 2}
+          y2="0"
+          stroke="currentColor"
+          stroke-width={BAR.width}
+          visibility="hidden"
+        />
+      ))
+    }
+
+    {
+      RINGS.map((cx, i) => (
+        <path
+          d={ellipse(cx, OUTER) + ellipse(cx, INNER)}
+          fill-rule="evenodd"
+          mask={`url(#preloader-ring-${i})`}
+        />
+      ))
+    }
+  </svg>
+</c-preloader>
+
+<script>
+  import("./preloader");
+</script>

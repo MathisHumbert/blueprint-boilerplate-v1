@@ -1,0 +1,10 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<!-- Placeholder: owns the box, the shared canvas draws the tower over it. -->
+<div data-tower class={className}></div>
