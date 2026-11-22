@@ -33,6 +33,8 @@ const list = [
     description: "Real scrollbar, keyboard friendly, reduced motion respected.",
   },
 ];
+
+const startOf = (index: number) => (index - 1) * 0.15;
 ---
 
 <c-version
@@ -40,19 +42,40 @@ const list = [
   class="z-above px-grid relative block min-h-svh bg-white pt-164 text-black"
 >
   <header class="relative">
-    <h2 class="absolute top-0 left-0 text-[2rem]">[ Version 1.0 ]</h2>
-    <p class="indent-col-gap-4 text-[8.2rem] leading-[-4%] leading-[92%]">
+    <h2
+      data-scroll
+      data-animation="text"
+      class="absolute top-0 left-0 text-[2rem]"
+      style="--delay: 0.2s"
+    >
+      [ Version 1.0 ]
+    </h2>
+    <p
+      data-scroll
+      data-animation="text"
+      class="indent-col-gap-4 text-[8.2rem] leading-[92%] tracking-[-4%]"
+    >
       Six things you won't have to set up again, this is the cleaned-up version
       of what I use on client sites.
     </p>
   </header>
 
-  <ul class="flex flex-col gap-64 pt-164">
+  <ul
+    data-scroll
+    data-scroll-css-progress
+    data-scroll-position="start,start"
+    data-scroll-offset="30%,0"
+    class="flex flex-col pt-164"
+    style="--progress: 0"
+  >
     {
       list.map((item, index) => (
-        <li class="grid-layout leading-[1.8rem relative h-132 border-t px-10 pt-10 text-[1.5rem]">
+        <li
+          class="grid-layout reduced-motion:[--t:0] relative h-132 border-t bg-white px-10 pt-10 text-[1.5rem] leading-[1.8rem] [--t:calc(1-(1-var(--x))*(1-var(--x)))] [--x:clamp(0,(var(--progress)-var(--start))/0.4,1)] not-first:mt-[calc(6.4rem-13.4rem*var(--t))]"
+          style={index > 0 ? `--start: ${startOf(index)}` : undefined}
+        >
           <hr class="absolute top-0 left-0 h-42 border-l" />
-          <h3 class="col-span-4 text-[8.2rem] leading-[-4%] leading-[92%]">
+          <h3 class="col-span-4 text-[8.2rem] leading-[92%] tracking-[-4%]">
             {item.title}
           </h3>
           <h4 class="col-span-4">{item.subtitle}</h4>

@@ -3,12 +3,13 @@ import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 
 import { device } from "../../scripts/classes/Device";
 import { events } from "../../scripts/utils/events";
+import { mattEasing } from "../../scripts/utils/easing";
 
 gsap.registerPlugin(DrawSVGPlugin);
 
-const BARS = { duration: 0.9, stagger: 0.12, ease: "expo.inOut" };
-const RINGS = { duration: 1.1, stagger: 0.1, ease: "power3.inOut" };
-const MOVE = { duration: 1.2, ease: "expo.inOut" };
+const BARS = { duration: 0.9, stagger: 0.1, ease: mattEasing };
+const RINGS = { duration: 0.9, stagger: 0.1, ease: "power3.out" };
+const MOVE = { duration: 1.2, ease: mattEasing };
 const FADE = { duration: 0.6, ease: "sine.out" };
 
 /**
@@ -63,7 +64,7 @@ export class Preloader extends HTMLElement {
     const s = this.speed;
 
     this.intro = gsap
-      .timeline()
+      .timeline({ defaults: { delay: 0.2 } })
       .fromTo(
         bars,
         { drawSVG: "0%", visibility: "visible" },
@@ -83,7 +84,7 @@ export class Preloader extends HTMLElement {
           stagger: RINGS.stagger * s,
           ease: RINGS.ease,
         },
-        `-=${0.25 * s}`,
+        `-=${0.4 * s}`,
       );
   }
 

@@ -22,11 +22,17 @@ export default class Text {
       mask: "lines",
       autoSplit: true,
       reduceWhiteSpace: !keepsBreaks,
-    });
+      wordsClass: "indent-0",
+      onSplit: (self) => {
+        (self.lines as HTMLElement[]).forEach((line, index) => {
+          line.style.setProperty("--index", String(index));
+          line.style.setProperty("--delay", `${delay}s`);
 
-    (this.splitText.lines as HTMLElement[]).forEach((line, index) => {
-      line.style.setProperty("--index", String(index));
-      line.style.setProperty("--delay", `${delay}s`);
+          if (index > 0) {
+            line.style.textIndent = "0";
+          }
+        });
+      },
     });
   }
 
