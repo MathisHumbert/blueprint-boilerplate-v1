@@ -1,0 +1,10 @@
+// Static assets only: `astro build` writes dist/, Wrangler uploads it.
+// Its presence also stops `wrangler deploy` from auto-running `astro add cloudflare`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "blueprint-boilerplate-v1",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+  },
+}
