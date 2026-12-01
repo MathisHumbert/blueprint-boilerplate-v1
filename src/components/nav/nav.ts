@@ -1,4 +1,5 @@
 import { events, type UpdateData } from "../../scripts/utils/events";
+import { INTRO, reveal } from "../../scripts/utils/reveal";
 
 type Theme = "dark" | "light";
 
@@ -9,6 +10,7 @@ type Theme = "dark" | "light";
  */
 export class Nav extends HTMLElement {
   private $sections: HTMLElement[] = [];
+  private $reveals: HTMLElement[] = [];
 
   private lastScroll = -1;
 
@@ -20,16 +22,34 @@ export class Nav extends HTMLElement {
       ...document.querySelectorAll<HTMLElement>("[data-nav-theme]"),
     ];
 
+    this.$reveals = [
+      ...this.querySelectorAll<HTMLElement>("[data-nav='reveal']"),
+    ];
+
     this.updateTheme();
 
     events.on("update", this.onUpdate);
     events.on("resize", this.updateTheme);
+    events.on("page:revealed", this.reveal);
   }
 
   disconnectedCallback() {
     events.off("update", this.onUpdate);
     events.off("resize", this.updateTheme);
+    events.off("page:revealed", this.reveal);
   }
+
+  /**
+   * Animations
+   */
+  // Drops in from above the screen, as one block, a beat after the
+  // preloader's logo starts to land. The logo is not here: it stays hidden
+  // until the hero's has shrunk to it.
+  private reveal = () => {
+    events.off("page:revealed", this.reveal);
+
+    reveal(this.$reveals, { from: "top", delay: INTRO.nav, stagger: 0 });
+  };
 
   /**
    * Events

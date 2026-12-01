@@ -13,9 +13,10 @@ const RINGS = [236.165, 605.835];
 const CY = 439.085;
 const OUTER = { rx: 236.165, ry: 238.915 };
 const INNER = { rx: 127.76, ry: 133.017 };
-// The stroke DrawSVG draws to reveal each ring through its mask: on the
-// ring's mid-line, wide enough to cover its whole thickness. The ring itself
-// stays the exact filled shape, so the end state matches logo.svg.
+// The stroke DrawSVG draws to reveal each ring through its mask, as far as
+// the counter has got: on the ring's mid-line, wide enough to cover its whole
+// thickness. The ring itself stays the exact filled shape, so the end state
+// matches logo.svg.
 const MID = { rx: (OUTER.rx + INNER.rx) / 2, ry: (OUTER.ry + INNER.ry) / 2 };
 
 const ellipse = (cx: number, { rx, ry }: { rx: number; ry: number }) =>
@@ -25,6 +26,15 @@ const ellipse = (cx: number, { rx, ry }: { rx: number; ry: number }) =>
 <c-preloader
   class="js:flex z-preloader bg-blue fixed inset-0 hidden items-center justify-center text-white"
 >
+  <!-- The hero's blueprint, at the same place: already there on the first
+       frame, and still there once the preloader is gone. -->
+  <div
+    data-preloader="grid"
+    aria-hidden="true"
+    class="bg-blueprint absolute inset-0"
+  >
+  </div>
+
   <svg
     data-preloader="logo"
     viewBox="0 0 842 678"
@@ -78,6 +88,15 @@ const ellipse = (cx: number, { rx, ry }: { rx: number; ry: number }) =>
       ))
     }
   </svg>
+
+  <!-- Same split as data-animation="text": the line slides out of its
+       wrapper's box. -->
+  <div
+    aria-hidden="true"
+    class="left-grid bottom-grid absolute overflow-hidden font-mono text-[1.5rem] leading-[1.8rem] tabular-nums"
+  >
+    <div data-preloader="counter">000</div>
+  </div>
 </c-preloader>
 
 <script>

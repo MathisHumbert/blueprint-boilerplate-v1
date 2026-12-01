@@ -64,14 +64,14 @@ const startOf = (index: number) => (index - 1) * 0.15;
     data-scroll
     data-scroll-css-progress
     data-scroll-position="start,start"
-    data-scroll-offset="30%,0"
+    data-scroll-offset="20%,0"
     class="flex flex-col pt-164"
     style="--progress: 0"
   >
     {
       list.map((item, index) => (
         <li
-          class="grid-layout reduced-motion:[--t:0] relative h-132 border-t bg-white px-10 pt-10 text-[1.5rem] leading-[1.8rem] [--t:calc(1-(1-var(--x))*(1-var(--x)))] [--x:clamp(0,(var(--progress)-var(--start))/0.4,1)] not-first:mt-[calc(6.4rem-13.4rem*var(--t))]"
+          class="grid-layout reduced-motion:[--t:0] relative h-132 border-t bg-white px-10 pt-10 text-[1.5rem] leading-[1.8rem] [--t:calc(1-(1-var(--x))*(1-var(--x)))] [--x:clamp(0,(var(--progress)-var(--start))/0.4,1)] not-first:mt-[calc(6.4rem-13rem*var(--t))]"
           style={index > 0 ? `--start: ${startOf(index)}` : undefined}
         >
           <hr class="absolute top-0 left-0 h-42 border-l" />
@@ -80,9 +80,9 @@ const startOf = (index: number) => (index - 1) * 0.15;
           </h3>
           <h4 class="col-span-4">{item.subtitle}</h4>
           <div class="col-span-3">
-            <p class="w-col-2">{item.description}</p>
+            <p class="w-col-2 text-balance">{item.description}</p>
           </div>
-          <div class="col-span-1 ml-auto">
+          <div class="col-span-1 ml-auto font-mono text-[1.2rem] uppercase">
             <span>0{index + 1}</span>
           </div>
           <hr class="absolute top-0 right-0 h-42 border-r" />

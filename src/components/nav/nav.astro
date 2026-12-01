@@ -18,25 +18,26 @@ import Logo from "../../icons/logo.svg";
       </a>
     </div>
 
-    <div class="reveal-fade col-span-4">
+    <!-- data-nav="reveal": drops in from the top on page:revealed (nav.ts). -->
+    <div data-nav="reveal" class="col-span-4">
       <p class="w-col-2">
         A creative starter for studios and freelancers who ship creative
         websites.
       </p>
     </div>
-    <ul class="text-body-sm reveal-fade col-span-3 flex gap-[0.25em]">
-      <li>
+    <ul class="text-body-sm col-span-3 flex gap-[0.25em]">
+      <li data-nav="reveal">
         <a href="/">Next,</a>
       </li>
-      <li>
+      <li data-nav="reveal">
         <a href="/">Astro,</a>
       </li>
-      <li>
+      <li data-nav="reveal">
         <a href="/">About</a>
       </li>
     </ul>
 
-    <div class="reveal-fade col-span-1 ml-auto">
+    <div data-nav="reveal" class="col-span-1 ml-auto">
       <a href="/">
         <span>GitHub</span>
         <span>↗</span>

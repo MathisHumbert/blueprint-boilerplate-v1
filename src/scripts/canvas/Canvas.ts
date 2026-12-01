@@ -1,5 +1,6 @@
 import * as THREE from "three";
 
+import Fluid from "./Fluid";
 import Tower from "./Tower";
 
 import { responsive } from "../classes/Responsive";
@@ -19,12 +20,15 @@ export default class Canvas {
 
   towers: Tower[] = [];
   isCleared = false;
+  fluid!: Fluid;
+  uv = new THREE.Vector2();
 
   constructor({ host }: { host: HTMLElement }) {
     this.host = host;
 
     this.createRenderer();
     this.createCamera();
+    this.fluid = new Fluid(this.renderer);
     this.createTowers();
 
     this.resize();
@@ -52,7 +56,10 @@ export default class Canvas {
   createTowers() {
     this.towers = [
       ...this.host.querySelectorAll<HTMLElement>("[data-tower]"),
-    ].map((element) => new Tower({ element, scene: this.scene }));
+    ].map(
+      (element) =>
+        new Tower({ element, scene: this.scene, fluid: this.fluid.uniforms }),
+    );
   }
 
   /**
@@ -77,22 +84,45 @@ export default class Canvas {
       bottom: -height / 2,
     });
     this.camera.updateProjectionMatrix();
+
+    this.fluid.resize(width, height);
   }
 
   /**
    * Loop.
    */
-  update(time: number) {
+  // pointer: client coordinates, null when there is none to hover with.
+  update(time: number, deltaTime: number, pointer: THREE.Vector2 | null) {
     const host = this.host.getBoundingClientRect();
     const isOnScreen = host.bottom > 0 && host.top < responsive.screen.height;
 
-    this.towers.forEach((tower) => tower.update(time, host, isOnScreen));
+    this.towers.forEach((tower) =>
+      tower.update(time, deltaTime, host, isOnScreen, pointer),
+    );
 
     // Off screen, the canvas is cleared once, then nothing is drawn until a
     // tower comes back.
     const isEmpty = !this.towers.some(({ group }) => group.visible);
 
     if (isEmpty && this.isCleared) return;
+
+    // Read every frame, not on mousemove: the page scrolls under a still
+    // cursor, and the ink keeps fading.
+    const isInside =
+      pointer &&
+      pointer.x >= host.left &&
+      pointer.x <= host.right &&
+      pointer.y >= host.top &&
+      pointer.y <= host.bottom;
+
+    if (isInside) {
+      this.uv.set(
+        (pointer.x - host.left) / host.width,
+        1 - (pointer.y - host.top) / host.height,
+      );
+    }
+
+    this.fluid.update(time, deltaTime, host.height, isInside ? this.uv : null);
 
     this.renderer.render(this.scene, this.camera);
     this.isCleared = isEmpty;

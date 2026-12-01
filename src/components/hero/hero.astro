@@ -24,9 +24,10 @@ import VersionBadge from "../version-badge.astro";
 >
   <div class="absolute top-0 left-0 h-[220svh] w-full">
     <div class="p-grid sticky top-0 flex h-svh items-end justify-between">
+      <!-- No fade: the preloader shows the same grid from the first frame. -->
       <div
         aria-hidden="true"
-        class="bg-blueprint reveal-fade pointer-events-none absolute inset-x-0 top-0 bottom-0"
+        class="bg-blueprint pointer-events-none absolute inset-x-0 top-0 bottom-0"
       >
       </div>
 
@@ -37,7 +38,8 @@ import VersionBadge from "../version-badge.astro";
         style="transform: scale(max(1, calc(var(--logo-scale) * (1 - var(--progress) * var(--logo-speed)))))"
       />
 
-      <div data-canvas class="reveal-fade pointer-events-none absolute inset-0">
+      <!-- No fade: the towers build themselves in once the page is revealed. -->
+      <div data-canvas class="pointer-events-none absolute inset-0">
         <Tower
           class="absolute inset-x-0 top-[5%] h-[170%] origin-top translate-y-[calc(var(--depth)*-12svh)] scale-[calc(1-var(--depth)*0.15)]"
         />
@@ -45,14 +47,14 @@ import VersionBadge from "../version-badge.astro";
 
       <h1
         data-hero="title"
-        class="left-grid reveal-fade absolute top-[calc(var(--grid-margin)+4.2rem*var(--logo-scale)+2rem)] translate-y-[calc(var(--depth)*-20svh)] text-[2rem]"
+        class="left-grid absolute top-[calc(var(--grid-margin)+4.2rem*var(--logo-scale)+2rem)] translate-y-[calc(var(--depth)*-20svh)] font-mono text-[1.6rem] uppercase"
       >
         Blueprint Boilerplate
       </h1>
 
       <div
         data-hero="bottom"
-        class="reveal-fade flex translate-y-[calc(var(--depth)*-20svh)] flex-col gap-10 text-[1.5rem] leading-[1.8rem]"
+        class="flex translate-y-[calc(var(--depth)*-20svh)] flex-col gap-10 text-[1.5rem] leading-[1.8rem]"
       >
         <a
           href="/"
@@ -71,8 +73,9 @@ import VersionBadge from "../version-badge.astro";
       </div>
 
       <VersionBadge
+        data-hero="badge"
         label="Version 1.0"
-        class="reveal-fade translate-y-[calc(var(--depth)*-20svh)]"
+        class="translate-y-[calc(var(--depth)*-20svh)]"
       />
     </div>
   </div>

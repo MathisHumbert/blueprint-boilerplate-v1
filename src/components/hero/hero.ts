@@ -1,4 +1,7 @@
+import type { SplitText } from "gsap/SplitText";
+
 import { events } from "../../scripts/utils/events";
+import { INTRO, reveal, splitLines } from "../../scripts/utils/reveal";
 import { responsive } from "../../scripts/classes/Responsive";
 import { clamp } from "../../scripts/utils/math";
 
@@ -24,6 +27,9 @@ export class Hero extends HTMLElement {
   private $logo: SVGSVGElement | null;
   private $title: HTMLElement | null;
   private $bottom: HTMLElement | null;
+  private $badge: HTMLElement | null;
+  private $buttons: HTMLElement[];
+  private titleSplit: SplitText | null = null;
   private $navLogo: HTMLElement | null;
 
   private logoEnd = 1;
@@ -34,6 +40,10 @@ export class Hero extends HTMLElement {
     this.$logo = this.querySelector("[data-hero='logo']");
     this.$title = this.querySelector("[data-hero='title']");
     this.$bottom = this.querySelector("[data-hero='bottom']");
+    this.$badge = this.querySelector("[data-hero='badge']");
+    this.$buttons = [
+      ...this.querySelectorAll<HTMLElement>("[data-hero='bottom'] > a"),
+    ];
     this.$navLogo = document.querySelector("[data-nav='logo']");
   }
 
@@ -41,14 +51,20 @@ export class Hero extends HTMLElement {
    * Lifecycle
    */
   connectedCallback() {
+    if (this.$title) this.titleSplit = splitLines(this.$title);
+
     this.onResize();
 
     events.on("resize", this.onResize);
+    events.on("page:revealed", this.reveal);
     window.addEventListener("hero:progress", this.onProgress);
   }
 
   disconnectedCallback() {
+    this.titleSplit?.revert();
+
     events.off("resize", this.onResize);
+    events.off("page:revealed", this.reveal);
     window.removeEventListener("hero:progress", this.onProgress);
   }
 
@@ -72,6 +88,23 @@ export class Hero extends HTMLElement {
     const { target, progress } = (event as CustomEvent).detail;
 
     if (target === this) this.render(progress);
+  };
+
+  /**
+   * Animations
+   */
+  // As the preloader's logo starts to land: the title's lines rise through
+  // their masks, then the buttons and the badge rise and fade in.
+  private reveal = () => {
+    events.off("page:revealed", this.reveal);
+
+    if (this.titleSplit) {
+      reveal(this.titleSplit.lines, { delay: INTRO.title });
+    }
+
+    reveal(this.$buttons, { fade: true, delay: INTRO.buttons });
+
+    if (this.$badge) reveal(this.$badge, { fade: true, delay: INTRO.badge });
   };
 
   /**

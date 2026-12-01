@@ -79,7 +79,7 @@ const isDev = import.meta.env.DEV;
   <body>
     <script src="../scripts/index.ts"></script>
 
-    {!isDev && <Preloader />}
+    {(<Preloader />)}
 
     <div class="site">
       <Nav links={SITE.nav} />

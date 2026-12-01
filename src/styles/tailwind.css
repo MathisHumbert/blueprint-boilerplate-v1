@@ -5,10 +5,11 @@
   --color-black: #0e0e0e;
   --color-blue: #1f5bff;
 
-  --font-satoshi: "Satoshi", sans-serif;
   --font-suisse: "Suisse Intl", sans-serif;
+  --font-geist-mono: "Geist Mono", sans-serif;
 
   --font-sans: var(--font-suisse);
+  --font-mono: var(--font-geist-mono);
 
   --breakpoint-md: 768px;
 
@@ -91,11 +92,11 @@
 }
 
 @font-face {
-  font-family: "Satoshi";
+  font-family: "Geist Mono";
   src:
-    url("/fonts/satoshi-medium.woff2") format("woff2"),
-    url("/fonts/satoshi-medium.woff") format("woff");
-  font-weight: 500;
+    url("/fonts/GeistMono-Regular.woff2") format("woff2"),
+    url("/fonts/GeistMono-Regular.woff") format("woff");
+  font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
